@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador FGTS - Agiliza Credi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f4e79;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #f58220;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.95;
+    }
+
+    textarea {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      font-size: 15px;
+      box-sizing: border-box;
+      min-height: 260px;
+      resize: vertical;
+    }
+
+    .copy-btn {
+      background: #1f4e79;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Simulador FGTS</h1>
+
+    <label for="nome">Nome do cliente</label>
+    <input type="text" id="nome" placeholder="Digite o nome do cliente" />
+
+    <label for="cpf">CPF</label>
+    <input type="text" id="cpf" placeholder="Digite o CPF" />
+
+    <label for="banco">Banco</label>
+    <input type="text" id="banco" placeholder="Digite o banco" />
+
+    <label for="liberado">Valor liberado</label>
+    <input type="text" id="liberado" placeholder="Ex: 5.200,00" />
+
+    <label for="prazo">Prazo contratado</label>
+    <input type="text" id="prazo" placeholder="Ex: 7 parcelas" />
+
+    <button onclick="gerarSimulacao()">Gerar simulação</button>
+
+    <textarea id="resultado" placeholder="A simulação aparecerá aqui..."></textarea>
+
+    <button class="copy-btn" onclick="copiarTexto()">Copiar simulação</button>
+  </div>
+
+  <script>
+    function gerarSimulacao() {
+      const nome = document.getElementById("nome").value.trim();
+      const cpf = document.getElementById("cpf").value.trim();
+      const banco = document.getElementById("banco").value.trim();
+      const liberado = document.getElementById("liberado").value.trim();
+      const prazo = document.getElementById("prazo").value.trim();
+
+      const texto = `🧾 SIMULAÇÃO FGTS
+
+Cliente: ${nome}
+CPF: ${cpf}
+
+🏦 Banco: ${banco}
+💰 Valor liberado: R$ ${liberado}
+📅 Prazo contratado: ${prazo}
+
+✔ Sem parcelas mensais
+✔ Desconto direto no saldo do FGTS
+✔ Contratação simples e rápida
+
+Se estiver tudo certo, já posso dar andamento para você 😊`;
+
+      document.getElementById("resultado").value = texto;
+    }
+
+    function copiarTexto() {
+      const resultado = document.getElementById("resultado");
+      resultado.select();
+      resultado.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Simulação copiada com sucesso!");
+    }
+  </script>
+</body>
+</html>
